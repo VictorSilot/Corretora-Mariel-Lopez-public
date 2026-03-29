@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Real Estate Design System */
+
+@layer base {
+  :root {
+    /* Navy & Gold Premium Palette */
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 222 47% 15%;
+    --primary-foreground: 45 100% 96%;
+
+    --secondary: 45 93% 47%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 45 93% 47%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 222 47% 15%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gold: 45 93% 47%;
+    --gold-light: 45 100% 70%;
+    --gold-dark: 45 93% 35%;
+    --navy: 222 47% 15%;
+    --navy-light: 222 30% 25%;
+    --navy-dark: 222 47% 8%;
+    --cream: 45 30% 96%;
+    --cream-dark: 45 20% 90%;
+
+    /* Glass effects */
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.2;
+    --glass-shadow: 222 47% 15% / 0.1;
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 45 30% 96%;
+    --sidebar-primary: 45 93% 47%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 222 30% 20%;
+    --sidebar-accent-foreground: 45 30% 96%;
+    --sidebar-border: 222 30% 20%;
+    --sidebar-ring: 45 93% 47%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 45 30% 96%;
+
+    --card: 222 47% 10%;
+    --card-foreground: 45 30% 96%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 45 30% 96%;
+
+    --primary: 45 93% 47%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 222 30% 20%;
+    --secondary-foreground: 45 30% 96%;
+
+    --muted: 222 30% 15%;
+    --muted-foreground: 220 9% 60%;
+
+    --accent: 45 93% 47%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 45 93% 47%;
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 45 30% 96%;
+    --sidebar-primary: 45 93% 47%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 222 30% 15%;
+    --sidebar-accent-foreground: 45 30% 96%;
+    --sidebar-border: 222 30% 15%;
+    --sidebar-ring: 45 93% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-lg;
+  }
+
+  .glass-dark {
+    @apply bg-navy/70 backdrop-blur-xl border border-white/10 shadow-lg;
+  }
+
+  .gradient-gold {
+    @apply bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500;
+  }
+
+  .gradient-navy {
+    @apply bg-gradient-to-br from-primary via-primary/90 to-primary/80;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 bg-clip-text text-transparent;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .shadow-elegant {
+    box-shadow: 0 10px 40px -10px hsl(var(--navy) / 0.15),
+                0 4px 6px -4px hsl(var(--navy) / 0.1);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 10px 40px -10px hsl(var(--gold) / 0.3),
+                0 4px 6px -4px hsl(var(--gold) / 0.2);
+  }
+}
+
+/* Dropdown and Select items - CRM styling */
+@layer components {
+  /* Select/Dropdown Content - ensure solid background and proper z-index */
+  [data-radix-popper-content-wrapper] {
+    @apply z-50 !important;
+  }
+  
+  [role="listbox"],
+  [data-radix-menu-content],
+  [data-radix-select-content],
+  [data-radix-dropdown-menu-content] {
+    @apply bg-popover border-border shadow-lg !important;
+  }
+
+  /* SelectItem and DropdownMenuItem base state - ensure readable text */
+  [data-radix-collection-item],
+  [role="option"],
+  [role="menuitem"] {
+    @apply text-popover-foreground bg-popover !important;
+  }
+
+  /* Hover states for CRM - yellow background with dark text */
+  [data-radix-collection-item]:hover,
+  [role="option"]:hover,
+  [role="menuitem"]:hover {
+    @apply bg-secondary text-secondary-foreground !important;
+  }
+  
+  /* Highlighted/focused states */
+  [data-radix-collection-item][data-highlighted],
+  [role="option"][data-highlighted],
+  [role="menuitem"][data-highlighted],
+  [data-radix-collection-item][data-state="checked"],
+  [role="option"][data-state="checked"] {
+    @apply bg-secondary text-secondary-foreground !important;
+  }
+
+  /* CRM Admin specific - Dark mode overrides */
+  .dark [role="listbox"],
+  .dark [data-radix-menu-content],
+  .dark [data-radix-select-content],
+  .dark [data-radix-dropdown-menu-content] {
+    @apply bg-card border-border !important;
+  }
+
+  .dark [data-radix-collection-item],
+  .dark [role="option"],
+  .dark [role="menuitem"] {
+    @apply text-card-foreground bg-card !important;
+  }
+
+  .dark [data-radix-collection-item]:hover,
+  .dark [role="option"]:hover,
+  .dark [role="menuitem"]:hover,
+  .dark [data-radix-collection-item][data-highlighted],
+  .dark [role="option"][data-highlighted],
+  .dark [role="menuitem"][data-highlighted] {
+    @apply bg-secondary text-secondary-foreground !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
