@@ -28,7 +28,7 @@ export function Footer() {
   // Support info
   const supportPhone = "67992032925";
   const supportEmail = "contato@vscodex.com.br";
-  const supportCompany = "vscodex.com.br";
+  const supportCompany = "VSCODEX";
 
   return (
     <footer className="bg-primary text-primary-foreground">
