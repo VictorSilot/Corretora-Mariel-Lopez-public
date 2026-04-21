@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -62,6 +62,22 @@ export default function PropertyDetail() {
     enabled: !!id,
   });
 
+  // Registrar visualização para alimentar o destaque inteligente
+  useEffect(() => {
+    if (!id) return;
+    let sessionId = localStorage.getItem("visitor_session_id");
+    if (!sessionId) {
+      sessionId = crypto.randomUUID();
+      localStorage.setItem("visitor_session_id", sessionId);
+    }
+    supabase.rpc("register_property_view", {
+      _property_id: id,
+      _session_id: sessionId,
+    }).then(({ error }) => {
+      if (error) console.error("register_property_view error:", error);
+    });
+  }, [id]);
+
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("pt-BR", {
       style: "currency",
@@ -102,8 +118,8 @@ export default function PropertyDetail() {
         email: result.data.email || null,
         notes: result.data.message || null,
         property_id: property.id,
-        source: "website",
-        status: "novo",
+        source: "site" as const,
+        status: "novo" as const,
       });
 
       if (error) throw error;

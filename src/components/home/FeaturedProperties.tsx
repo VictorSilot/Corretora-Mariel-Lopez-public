@@ -9,18 +9,66 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export function FeaturedProperties() {
   const { data: properties, isLoading } = useQuery({
-    queryKey: ["featured-properties"],
+    queryKey: ["featured-properties-smart"],
     queryFn: async () => {
-      // Usa view pública que não expõe dados sensíveis de proprietários
-      const { data, error } = await supabase
+      const LIMIT = 6;
+
+      // 1) Imóveis marcados manualmente como destaque (prioridade do admin/corretor)
+      const { data: manualFeatured, error: featErr } = await supabase
         .from("properties_public")
         .select("*")
         .eq("featured", true)
         .eq("status", "disponivel")
-        .limit(6);
+        .limit(LIMIT);
+      if (featErr) throw featErr;
 
-      if (error) throw error;
-      return data;
+      const result = [...(manualFeatured || [])];
+      if (result.length >= LIMIT) return result.slice(0, LIMIT);
+
+      // 2) Completar com os mais visualizados (últimos 30 dias)
+      const { data: topViewed, error: viewErr } = await supabase.rpc(
+        "get_most_viewed_properties",
+        { _days: 30, _limit: LIMIT * 2 }
+      );
+      if (viewErr) throw viewErr;
+
+      const existingIds = new Set(result.map((p: any) => p.id));
+      const extraIds = (topViewed || [])
+        .map((r: any) => r.property_id)
+        .filter((id: string) => !existingIds.has(id));
+
+      if (extraIds.length > 0) {
+        const { data: extras, error: extrasErr } = await supabase
+          .from("properties_public")
+          .select("*")
+          .in("id", extraIds)
+          .eq("status", "disponivel");
+        if (extrasErr) throw extrasErr;
+
+        // preservar ordem por views
+        const ordered = extraIds
+          .map((id: string) => extras?.find((e: any) => e.id === id))
+          .filter(Boolean);
+        result.push(...ordered);
+      }
+
+      // 3) Se ainda faltarem, completar com os mais recentes
+      if (result.length < LIMIT) {
+        const have = new Set(result.map((p: any) => p.id));
+        const { data: recent, error: recErr } = await supabase
+          .from("properties_public")
+          .select("*")
+          .eq("status", "disponivel")
+          .order("created_at", { ascending: false })
+          .limit(LIMIT);
+        if (recErr) throw recErr;
+        for (const p of recent || []) {
+          if (result.length >= LIMIT) break;
+          if (!have.has(p.id)) result.push(p);
+        }
+      }
+
+      return result.slice(0, LIMIT);
     },
   });
 

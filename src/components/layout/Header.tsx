@@ -7,6 +7,7 @@ import { useCompanySettings, formatWhatsAppLink } from "@/hooks/useCompanySettin
 import { ClientAuthDialog } from "@/components/auth/ClientAuthDialog";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
+import logoMariel from "@/assets/logo-mariel.png";
 
 const navItems = [
   { label: "Início", href: "/", icon: Home },
@@ -45,10 +46,11 @@ export function Header() {
             <div className="flex h-20 items-center justify-between">
               {/* Logo with CRECI */}
               <Link to="/" className="flex items-center gap-3">
-                <div className="relative">
-                  <div className="h-10 w-10 rounded-lg gradient-gold shadow-gold" />
-                  <Building className="absolute inset-0 m-auto h-5 w-5 text-primary" />
-                </div>
+                <img
+                  src={logoMariel}
+                  alt="Mariel López - Corretora de Imóveis"
+                  className="h-12 w-12 object-contain"
+                />
                 <div className="hidden sm:block">
                   <div className="flex items-center gap-2">
                     <div>

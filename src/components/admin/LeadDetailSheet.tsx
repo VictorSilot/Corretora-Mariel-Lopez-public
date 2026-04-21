@@ -512,31 +512,28 @@ const LeadDetailSheet = ({ lead, open, onOpenChange, onUpdate, onEdit }: LeadDet
               
               <div className="grid grid-cols-3 gap-2">
                 <Button
-                  variant="outline"
                   size="sm"
                   onClick={handleClassifyLead}
                   disabled={aiLoading}
-                  className="border-purple-500/30 text-purple-300 hover:bg-purple-500/10 text-xs"
+                  className="bg-purple-600 hover:bg-purple-700 text-white border-0 text-xs"
                 >
                   {aiLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <ThermometerSun className="w-3 h-3 mr-1" />}
                   Classificar
                 </Button>
                 <Button
-                  variant="outline"
                   size="sm"
                   onClick={handleSuggestMessage}
                   disabled={aiLoading}
-                  className="border-purple-500/30 text-purple-300 hover:bg-purple-500/10 text-xs"
+                  className="bg-purple-600 hover:bg-purple-700 text-white border-0 text-xs"
                 >
                   {aiLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Wand2 className="w-3 h-3 mr-1" />}
                   Sugerir Msg
                 </Button>
                 <Button
-                  variant="outline"
                   size="sm"
                   onClick={handleSummarizeHistory}
                   disabled={aiLoading}
-                  className="border-purple-500/30 text-purple-300 hover:bg-purple-500/10 text-xs"
+                  className="bg-purple-600 hover:bg-purple-700 text-white border-0 text-xs"
                 >
                   {aiLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <FileText className="w-3 h-3 mr-1" />}
                   Resumir

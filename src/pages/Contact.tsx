@@ -83,8 +83,8 @@ export default function Contact() {
         phone: result.data.phone,
         email: result.data.email || null,
         notes: result.data.message || null,
-        source: "contato",
-        status: "novo",
+        source: "site" as const,
+        status: "novo" as const,
       });
 
       if (error) throw error;

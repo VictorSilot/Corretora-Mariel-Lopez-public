@@ -19,6 +19,7 @@ import AdminLeads from "./pages/admin/AdminLeads";
 import AdminTasks from "./pages/admin/AdminTasks";
 import AdminSettings from "./pages/admin/AdminSettings";
 import AdminFinances from "./pages/admin/AdminFinances";
+import AdminRentals from "./pages/admin/AdminRentals";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -45,6 +46,7 @@ const App = () => (
             <Route path="/admin/imoveis" element={<ProtectedRoute><AdminProperties /></ProtectedRoute>} />
             <Route path="/admin/leads" element={<ProtectedRoute><AdminLeads /></ProtectedRoute>} />
             <Route path="/admin/tarefas" element={<ProtectedRoute><AdminTasks /></ProtectedRoute>} />
+            <Route path="/admin/locacoes" element={<ProtectedRoute><AdminRentals /></ProtectedRoute>} />
             <Route path="/admin/financas" element={<ProtectedRoute><AdminFinances /></ProtectedRoute>} />
             <Route path="/admin/configuracoes" element={<ProtectedRoute><AdminSettings /></ProtectedRoute>} />
             

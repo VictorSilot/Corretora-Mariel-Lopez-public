@@ -40,6 +40,7 @@ const pipelineStages: { status: LeadStatus; label: string; color: string }[] = [
   { status: 'visita_agendada', label: 'Visita', color: 'bg-purple-500' },
   { status: 'negociacao', label: 'Negociação', color: 'bg-orange-500' },
   { status: 'venda_fechada', label: 'Fechado', color: 'bg-green-500' },
+  { status: 'perdido', label: 'Perdido', color: 'bg-red-500' },
 ];
 
 const temperatureColors: Record<string, string> = {
@@ -265,36 +266,36 @@ const AdminLeads = () => {
 
         {/* Pipeline View */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-            {[1, 2, 3, 4, 5].map((i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className="h-96 bg-navy-900 rounded-xl animate-pulse" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-3 overflow-x-auto pb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 pb-4">
             {pipelineStages.map((stage) => {
               const stageLeads = getLeadsByStatus(stage.status);
               return (
-                <Card key={stage.status} className="bg-navy-900 border-navy-800 min-w-[220px]">
+                <Card key={stage.status} className="bg-navy-900 border-navy-800 min-w-0">
                   <CardHeader className="pb-2 px-3 pt-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <div className={`w-2.5 h-2.5 rounded-full ${stage.color}`} />
-                        <CardTitle className="text-xs font-medium text-white">
+                        <CardTitle className="text-sm font-medium text-white truncate">
                           {stage.label}
                         </CardTitle>
                       </div>
                       <Badge
                         variant="outline"
-                        className="text-[10px] px-1.5 py-0 h-4 border-navy-700 text-navy-400"
+                        className="text-[10px] px-1.5 py-0 h-5 border-navy-700 text-navy-300 flex-shrink-0"
                       >
                         {stageLeads.length}
                       </Badge>
                     </div>
                   </CardHeader>
-                  <CardContent className="space-y-1.5 max-h-[400px] overflow-y-auto px-2 pb-2">
+                  <CardContent className="space-y-2 max-h-[480px] overflow-y-auto px-2 pb-3">
                     {stageLeads.length === 0 ? (
-                      <div className="text-center py-6 text-navy-500 text-xs">
+                      <div className="text-center py-8 text-navy-500 text-xs">
                         Nenhum lead
                       </div>
                     ) : (
@@ -305,27 +306,6 @@ const AdminLeads = () => {
               );
             })}
           </div>
-        )}
-
-        {/* Lost leads section */}
-        {filteredLeads.filter((l) => l.status === 'perdido').length > 0 && (
-          <Card className="bg-navy-900 border-navy-800">
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-red-400 flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500" />
-                Perdidos ({filteredLeads.filter((l) => l.status === 'perdido').length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
-                {filteredLeads
-                  .filter((l) => l.status === 'perdido')
-                  .map((lead) => (
-                    <LeadCard key={lead.id} lead={lead} />
-                  ))}
-              </div>
-            </CardContent>
-          </Card>
         )}
 
         {/* Lead Detail Sheet */}

@@ -13,6 +13,7 @@ import {
   Settings,
   CheckSquare,
   DollarSign,
+  KeyRound,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -30,6 +31,7 @@ const navItems = [
   { href: '/admin/imoveis', icon: Home, label: 'Imóveis' },
   { href: '/admin/leads', icon: Users, label: 'Leads' },
   { href: '/admin/tarefas', icon: CheckSquare, label: 'Tarefas' },
+  { href: '/admin/locacoes', icon: KeyRound, label: 'Locações' },
   { href: '/admin/financas', icon: DollarSign, label: 'Finanças', adminOnly: true },
   { href: '/admin/configuracoes', icon: Settings, label: 'Configurações', adminOnly: true },
 ];

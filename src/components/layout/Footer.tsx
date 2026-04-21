@@ -29,6 +29,7 @@ export function Footer() {
   const supportPhone = "67992032925";
   const supportEmail = "contato@vscodex.com.br";
   const supportCompany = "VSCODEX";
+  const supportWebsite = "https://vscodex.com.br";
 
   return (
     <footer className="bg-primary text-primary-foreground">
@@ -211,6 +212,15 @@ export function Footer() {
               className="hover:text-secondary transition-colors"
             >
               {supportEmail}
+            </a>
+            <span className="hidden md:inline">•</span>
+            <a
+              href={supportWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-secondary transition-colors"
+            >
+              vscodex.com.br
             </a>
             <span className="hidden md:inline">•</span>
             <span>© 2026 {supportCompany} – Todos os direitos reservados</span>

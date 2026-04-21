@@ -10,10 +10,73 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.1"
+    PostgrestVersion: "14.5"
   }
   public: {
     Tables: {
+      clients: {
+        Row: {
+          address: string | null
+          birth_date: string | null
+          city: string | null
+          client_type: string
+          created_at: string
+          created_by: string | null
+          document_number: string | null
+          document_type: string | null
+          email: string | null
+          full_name: string
+          id: string
+          notes: string | null
+          phone: string
+          source_lead_id: string | null
+          state: string | null
+          updated_at: string
+          whatsapp: string | null
+          zipcode: string | null
+        }
+        Insert: {
+          address?: string | null
+          birth_date?: string | null
+          city?: string | null
+          client_type?: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string | null
+          document_type?: string | null
+          email?: string | null
+          full_name: string
+          id?: string
+          notes?: string | null
+          phone: string
+          source_lead_id?: string | null
+          state?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+          zipcode?: string | null
+        }
+        Update: {
+          address?: string | null
+          birth_date?: string | null
+          city?: string | null
+          client_type?: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string | null
+          document_type?: string | null
+          email?: string | null
+          full_name?: string
+          id?: string
+          notes?: string | null
+          phone?: string
+          source_lead_id?: string | null
+          state?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+          zipcode?: string | null
+        }
+        Relationships: []
+      }
       company_settings: {
         Row: {
           created_at: string
@@ -80,8 +143,9 @@ export type Database = {
       financial_transactions: {
         Row: {
           amount: number
-          category: Database["public"]["Enums"]["transaction_category"]
+          category: string
           created_at: string
+          created_by: string | null
           description: string
           id: string
           lead_id: string | null
@@ -93,8 +157,9 @@ export type Database = {
         }
         Insert: {
           amount: number
-          category: Database["public"]["Enums"]["transaction_category"]
+          category: string
           created_at?: string
+          created_by?: string | null
           description: string
           id?: string
           lead_id?: string | null
@@ -106,8 +171,9 @@ export type Database = {
         }
         Update: {
           amount?: number
-          category?: Database["public"]["Enums"]["transaction_category"]
+          category?: string
           created_at?: string
+          created_by?: string | null
           description?: string
           id?: string
           lead_id?: string | null
@@ -144,6 +210,7 @@ export type Database = {
       lead_interactions: {
         Row: {
           created_at: string
+          created_by: string | null
           description: string
           id: string
           lead_id: string
@@ -151,6 +218,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          created_by?: string | null
           description: string
           id?: string
           lead_id: string
@@ -158,6 +226,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          created_by?: string | null
           description?: string
           id?: string
           lead_id?: string
@@ -176,6 +245,7 @@ export type Database = {
       leads: {
         Row: {
           ai_summary: string | null
+          assigned_to: string | null
           created_at: string
           email: string | null
           id: string
@@ -183,14 +253,15 @@ export type Database = {
           notes: string | null
           phone: string
           property_id: string | null
-          source: string | null
+          source: Database["public"]["Enums"]["lead_source"]
           status: Database["public"]["Enums"]["lead_status"]
-          temperature: Database["public"]["Enums"]["lead_temperature"] | null
+          temperature: Database["public"]["Enums"]["lead_temperature"]
           updated_at: string
           whatsapp: string | null
         }
         Insert: {
           ai_summary?: string | null
+          assigned_to?: string | null
           created_at?: string
           email?: string | null
           id?: string
@@ -198,14 +269,15 @@ export type Database = {
           notes?: string | null
           phone: string
           property_id?: string | null
-          source?: string | null
+          source?: Database["public"]["Enums"]["lead_source"]
           status?: Database["public"]["Enums"]["lead_status"]
-          temperature?: Database["public"]["Enums"]["lead_temperature"] | null
+          temperature?: Database["public"]["Enums"]["lead_temperature"]
           updated_at?: string
           whatsapp?: string | null
         }
         Update: {
           ai_summary?: string | null
+          assigned_to?: string | null
           created_at?: string
           email?: string | null
           id?: string
@@ -213,9 +285,9 @@ export type Database = {
           notes?: string | null
           phone?: string
           property_id?: string | null
-          source?: string | null
+          source?: Database["public"]["Enums"]["lead_source"]
           status?: Database["public"]["Enums"]["lead_status"]
-          temperature?: Database["public"]["Enums"]["lead_temperature"] | null
+          temperature?: Database["public"]["Enums"]["lead_temperature"]
           updated_at?: string
           whatsapp?: string | null
         }
@@ -242,21 +314,27 @@ export type Database = {
           created_at: string
           full_name: string | null
           id: string
+          phone: string | null
           updated_at: string
+          user_id: string
         }
         Insert: {
           avatar_url?: string | null
           created_at?: string
           full_name?: string | null
-          id: string
+          id?: string
+          phone?: string | null
           updated_at?: string
+          user_id: string
         }
         Update: {
           avatar_url?: string | null
           created_at?: string
           full_name?: string | null
           id?: string
+          phone?: string | null
           updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -269,11 +347,12 @@ export type Database = {
           bedrooms: number | null
           city: string
           created_at: string
+          created_by: string | null
           description: string | null
-          featured: boolean | null
-          features: string[] | null
+          featured: boolean
+          features: string[]
           id: string
-          images: string[] | null
+          images: string[]
           internal_code: string | null
           neighborhood: string | null
           operation_type: Database["public"]["Enums"]["operation_type"]
@@ -283,6 +362,7 @@ export type Database = {
           parking_spots: number | null
           price: number
           property_type: Database["public"]["Enums"]["property_type"]
+          rental_status: Database["public"]["Enums"]["rental_status"] | null
           state: string
           status: Database["public"]["Enums"]["property_status"]
           title: string
@@ -297,11 +377,12 @@ export type Database = {
           bedrooms?: number | null
           city: string
           created_at?: string
+          created_by?: string | null
           description?: string | null
-          featured?: boolean | null
-          features?: string[] | null
+          featured?: boolean
+          features?: string[]
           id?: string
-          images?: string[] | null
+          images?: string[]
           internal_code?: string | null
           neighborhood?: string | null
           operation_type?: Database["public"]["Enums"]["operation_type"]
@@ -311,6 +392,7 @@ export type Database = {
           parking_spots?: number | null
           price: number
           property_type?: Database["public"]["Enums"]["property_type"]
+          rental_status?: Database["public"]["Enums"]["rental_status"] | null
           state?: string
           status?: Database["public"]["Enums"]["property_status"]
           title: string
@@ -325,11 +407,12 @@ export type Database = {
           bedrooms?: number | null
           city?: string
           created_at?: string
+          created_by?: string | null
           description?: string | null
-          featured?: boolean | null
-          features?: string[] | null
+          featured?: boolean
+          features?: string[]
           id?: string
-          images?: string[] | null
+          images?: string[]
           internal_code?: string | null
           neighborhood?: string | null
           operation_type?: Database["public"]["Enums"]["operation_type"]
@@ -339,6 +422,7 @@ export type Database = {
           parking_spots?: number | null
           price?: number
           property_type?: Database["public"]["Enums"]["property_type"]
+          rental_status?: Database["public"]["Enums"]["rental_status"] | null
           state?: string
           status?: Database["public"]["Enums"]["property_status"]
           title?: string
@@ -346,6 +430,150 @@ export type Database = {
           zipcode?: string | null
         }
         Relationships: []
+      }
+      property_views: {
+        Row: {
+          id: string
+          property_id: string
+          session_id: string | null
+          viewed_at: string
+        }
+        Insert: {
+          id?: string
+          property_id: string
+          session_id?: string | null
+          viewed_at?: string
+        }
+        Update: {
+          id?: string
+          property_id?: string
+          session_id?: string | null
+          viewed_at?: string
+        }
+        Relationships: []
+      }
+      rental_contracts: {
+        Row: {
+          client_id: string
+          created_at: string
+          created_by: string | null
+          deposit_amount: number | null
+          due_day: number
+          end_date: string | null
+          id: string
+          monthly_rent: number
+          notes: string | null
+          property_id: string
+          start_date: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          created_by?: string | null
+          deposit_amount?: number | null
+          due_day?: number
+          end_date?: string | null
+          id?: string
+          monthly_rent: number
+          notes?: string | null
+          property_id: string
+          start_date: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          created_by?: string | null
+          deposit_amount?: number | null
+          due_day?: number
+          end_date?: string | null
+          id?: string
+          monthly_rent?: number
+          notes?: string | null
+          property_id?: string
+          start_date?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rental_contracts_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rental_contracts_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rental_contracts_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rental_payments: {
+        Row: {
+          amount: number
+          contract_id: string
+          created_at: string
+          due_date: string
+          id: string
+          notes: string | null
+          paid_amount: number | null
+          paid_at: string | null
+          payment_method: string | null
+          reference_month: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          contract_id: string
+          created_at?: string
+          due_date: string
+          id?: string
+          notes?: string | null
+          paid_amount?: number | null
+          paid_at?: string | null
+          payment_method?: string | null
+          reference_month: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          contract_id?: string
+          created_at?: string
+          due_date?: string
+          id?: string
+          notes?: string | null
+          paid_amount?: number | null
+          paid_at?: string | null
+          payment_method?: string | null
+          reference_month?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rental_payments_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "rental_contracts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       tasks: {
         Row: {
@@ -357,9 +585,9 @@ export type Database = {
           due_time: string | null
           id: string
           lead_id: string | null
-          priority: string | null
-          status: string | null
-          task_type: string | null
+          priority: Database["public"]["Enums"]["task_priority"]
+          status: Database["public"]["Enums"]["task_status"]
+          task_type: Database["public"]["Enums"]["task_type"]
           title: string
           updated_at: string
         }
@@ -372,9 +600,9 @@ export type Database = {
           due_time?: string | null
           id?: string
           lead_id?: string | null
-          priority?: string | null
-          status?: string | null
-          task_type?: string | null
+          priority?: Database["public"]["Enums"]["task_priority"]
+          status?: Database["public"]["Enums"]["task_status"]
+          task_type?: Database["public"]["Enums"]["task_type"]
           title: string
           updated_at?: string
         }
@@ -387,9 +615,9 @@ export type Database = {
           due_time?: string | null
           id?: string
           lead_id?: string | null
-          priority?: string | null
-          status?: string | null
-          task_type?: string | null
+          priority?: Database["public"]["Enums"]["task_priority"]
+          status?: Database["public"]["Enums"]["task_status"]
+          task_type?: Database["public"]["Enums"]["task_type"]
           title?: string
           updated_at?: string
         }
@@ -506,9 +734,16 @@ export type Database = {
       }
     }
     Functions: {
-      get_user_role: {
-        Args: { _user_id: string }
-        Returns: Database["public"]["Enums"]["app_role"]
+      generate_next_rental_payment: {
+        Args: { _contract_id: string }
+        Returns: string
+      }
+      get_most_viewed_properties: {
+        Args: { _days?: number; _limit?: number }
+        Returns: {
+          property_id: string
+          view_count: number
+        }[]
       }
       has_role: {
         Args: {
@@ -517,9 +752,21 @@ export type Database = {
         }
         Returns: boolean
       }
+      mark_overdue_payments: { Args: never; Returns: undefined }
+      register_property_view: {
+        Args: { _property_id: string; _session_id?: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      app_role: "admin" | "corretor"
+      app_role: "admin" | "corretor" | "cliente"
+      lead_source:
+        | "site"
+        | "whatsapp"
+        | "manual"
+        | "indicacao"
+        | "site_servicos"
+        | "outro"
       lead_status:
         | "novo"
         | "contatado"
@@ -531,16 +778,20 @@ export type Database = {
       operation_type: "venda" | "locacao" | "venda_e_locacao"
       property_status: "disponivel" | "reservado" | "vendido" | "alugado"
       property_type: "casa" | "apartamento" | "terreno" | "comercial" | "rural"
-      transaction_category:
-        | "venda_comissao"
-        | "locacao_comissao"
-        | "agua"
-        | "energia"
-        | "combustivel"
-        | "impostos"
-        | "limpeza"
-        | "atendimento_cliente"
-        | "outros"
+      rental_status:
+        | "disponivel_locacao"
+        | "ocupado"
+        | "em_manutencao"
+        | "reservado_locacao"
+      task_priority: "low" | "medium" | "high"
+      task_status: "pending" | "completed" | "cancelled"
+      task_type:
+        | "call"
+        | "meeting"
+        | "visit"
+        | "follow_up"
+        | "document"
+        | "other"
       transaction_type: "receita" | "despesa"
     }
     CompositeTypes: {
@@ -669,7 +920,15 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "corretor"],
+      app_role: ["admin", "corretor", "cliente"],
+      lead_source: [
+        "site",
+        "whatsapp",
+        "manual",
+        "indicacao",
+        "site_servicos",
+        "outro",
+      ],
       lead_status: [
         "novo",
         "contatado",
@@ -682,17 +941,15 @@ export const Constants = {
       operation_type: ["venda", "locacao", "venda_e_locacao"],
       property_status: ["disponivel", "reservado", "vendido", "alugado"],
       property_type: ["casa", "apartamento", "terreno", "comercial", "rural"],
-      transaction_category: [
-        "venda_comissao",
-        "locacao_comissao",
-        "agua",
-        "energia",
-        "combustivel",
-        "impostos",
-        "limpeza",
-        "atendimento_cliente",
-        "outros",
+      rental_status: [
+        "disponivel_locacao",
+        "ocupado",
+        "em_manutencao",
+        "reservado_locacao",
       ],
+      task_priority: ["low", "medium", "high"],
+      task_status: ["pending", "completed", "cancelled"],
+      task_type: ["call", "meeting", "visit", "follow_up", "document", "other"],
       transaction_type: ["receita", "despesa"],
     },
   },
