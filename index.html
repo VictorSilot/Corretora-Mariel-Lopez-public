@@ -1,24 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Corretora Mariel López — Especialista em imóveis de alto padrão. Encontre casas, apartamentos e imóveis comerciais com atendimento personalizado em Campo Grande, MS."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
     <title>Corretora Mariel López | Imóveis de Alto Padrão</title>
-    <meta name="description" content="Corretora Mariel López - Especialista em imóveis de alto padrão. Encontre casas, apartamentos e imóveis comerciais com atendimento personalizado." />
-    <meta name="author" content="Mariel López" />
-
-    <meta property="og:title" content="Corretora Mariel López | Imóveis de Alto Padrão" />
-    <meta property="og:description" content="Especialista em imóveis de alto padrão. Encontre casas, apartamentos e imóveis comerciais com atendimento personalizado." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
   </head>
-
   <body>
-    <div id="root"></div>
+    <!-- translate="no": o Tradutor do Chrome reescreve os nós de
+         texto que o React gerencia e isso quebra a renderização
+         («insertBefore» no Node). A aplicação inteira é em pt-BR e
+         nenhuma tela deve ser reescrita pelo tradutor. Ver Etapa 17. -->
+    <div id="root" translate="no"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
