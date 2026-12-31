@@ -379,7 +379,7 @@ export function LandingPage() {
           ) : featured.isError ? (
             <div className="rounded-2xl border border-red-200 bg-red-50 p-8 text-center">
               <p className="font-medium text-red-800">
-                Não foi possível carregar os imóveis em destaque.
+                Não foi possível carregar os imóveis em destaque. {featured.error instanceof Error ? featured.error.message : ''}
               </p>
               <button
                 type="button"

@@ -1,4 +1,4 @@
-import type { RouteObject } from 'react-router-dom';
+import { Navigate } from 'react-router-dom'; import type { RouteObject } from 'react-router-dom';
 import type { NavItem } from '@/types';
 import { lazyPage } from '@/lib/lazyPage';
 
@@ -19,7 +19,7 @@ const TermsPage = lazyPage(() => import('./pages/LegalPages'), 'TermsPage');
  * O painel de administração fica em /panel (ver src/routes.tsx).
  */
 export const featureRoutes: RouteObject[] = [
-  { path: '/', element: <LandingPage /> },
+  { path: '/', element: <LandingPage /> }, { path: '/contato', element: <LandingPage /> }, { path: '/admin', element: <Navigate to="/panel" replace /> },
   { path: '/privacidade', element: <PrivacyPage /> },
   { path: '/termos', element: <TermsPage /> },
 ];
