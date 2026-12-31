@@ -60,7 +60,7 @@ export const AUTH_PATHS = new Set([
   '/recuperar',
   '/restablecer',
   '/auth/callback',
-  '/portal',
+  '/portal',  '/contato',  '/admin',
   '/portal/:listingId',
   '/formularios/:token',
   '/formularios/captacao-imoveis',
