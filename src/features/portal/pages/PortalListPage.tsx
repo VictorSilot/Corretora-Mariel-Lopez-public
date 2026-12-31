@@ -117,7 +117,7 @@ export function PortalListPage() {
         <Card>
           <CardBody>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <Field label="Tipo de imóvel">
+              <Field label="Buscar"><Input value={draft.text ?? ''} onChange={(e) => setDraft({ ...draft, text: e.target.value })} placeholder="Bairro, cidade ou palavra-chave" /></Field><Field label="Tipo de imóvel">
                 <Select
                   value={draft.type ?? ''}
                   onChange={(e) =>
@@ -203,12 +203,12 @@ export function PortalListPage() {
         </Card>
 
         {listingsQuery.isError && (
-          <Alert variant="error">Não foi possível carregar os imóveis publicados.</Alert>
+          <Alert variant="error">Não foi possível carregar os imóveis publicados. {listingsQuery.error instanceof Error ? listingsQuery.error.message : ''}</Alert>
         )}
 
         {listingsQuery.isLoading ? (
           <p className="text-sm text-slate-500">Carregando imóveis…</p>
-        ) : cards.length === 0 ? (
+        ) : listingsQuery.isError ? null : cards.length === 0 ? (
           <Alert variant="info">
             Não há imóveis publicados que correspondam à busca. Tente outros filtros.
           </Alert>
