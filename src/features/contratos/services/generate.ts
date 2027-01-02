@@ -87,6 +87,7 @@ export async function generateContractDocument(
         ? `${finalData.corretor_nome}${finalData.corretor_creci ? ` · CRECI ${finalData.corretor_creci}` : ''}`
         : null,
     ].filter(Boolean).join('  ·  ') || undefined,
+    signatureNames: [finalData.cliente_nome, finalData.proprietario_nome, finalData.fiador_nome, finalData.corretor_nome].filter(Boolean).map(String),
   });
   const { storagePath, uploaded } = await uploadContractPdf(
     companyId,
