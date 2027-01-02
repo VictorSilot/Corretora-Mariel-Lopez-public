@@ -34,6 +34,7 @@ export interface GenerateContractPdfInput {
   generatedAt?: Date;
   /** Linha institucional do rodapé (empresa · CRECI · contato). */
   footerLine?: string;
+  signatureNames?: string[];
 }
 
 const PDF_LABELS: Record<
@@ -145,6 +146,8 @@ export async function generateContractPdf(input: GenerateContractPdfInput): Prom
 
   pages.forEach((lines, pageIndex) => {
     const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+    page.drawRectangle({ x: 24, y: 24, width: PAGE_WIDTH - 48, height: PAGE_HEIGHT - 48, borderColor: rgb(0.83,0.65,0.16), borderWidth: 1.6 });
+    page.drawRectangle({ x: 30, y: 30, width: PAGE_WIDTH - 60, height: PAGE_HEIGHT - 60, borderColor: rgb(0.078,0.122,0.22), borderWidth: 0.7 });
     let y = PAGE_HEIGHT - MARGIN;
 
     if (pageIndex === 0) {
@@ -208,6 +211,21 @@ export async function generateContractPdf(input: GenerateContractPdfInput): Prom
     }
   });
 
+  const sigPage = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+  sigPage.drawRectangle({ x: 24, y: 24, width: PAGE_WIDTH - 48, height: PAGE_HEIGHT - 48, borderColor: rgb(0.83,0.65,0.16), borderWidth: 1.6 });
+  sigPage.drawRectangle({ x: 0, y: PAGE_HEIGHT - 92, width: PAGE_WIDTH, height: 92, color: rgb(0.078,0.122,0.22) });
+  if (logo) { const sc = Math.min(170/logo.width, 68/logo.height); sigPage.drawImage(logo,{x:MARGIN,y:PAGE_HEIGHT-82,width:logo.width*sc,height:logo.height*sc}); }
+  sigPage.drawText('ASSINATURAS', { x: PAGE_WIDTH-MARGIN-150, y: PAGE_HEIGHT-52, size: 12, font: boldFont, color: rgb(0.83,0.65,0.16) });
+  let sy = PAGE_HEIGHT - 150;
+  const roles = [...(input.signatureNames?.filter(Boolean) ?? []), 'Testemunha 1', 'Testemunha 2', 'Mariel Lopez - Corretora de Imoveis'];
+  for (const role of [...new Set(roles)].slice(0,6)) {
+    sigPage.drawRectangle({ x: MARGIN, y: sy-52, width: CONTENT_WIDTH, height: 52, borderColor: rgb(0.83,0.65,0.16), borderWidth: 0.8, borderDashArray: [4,3] });
+    sigPage.drawText('Espaco para assinatura eletronica gov.br / ICP-Brasil', { x: MARGIN+12, y: sy-32, size: 9, font, color: rgb(0.45,0.45,0.45) });
+    sigPage.drawLine({ start:{x:MARGIN,y:sy-66}, end:{x:PAGE_WIDTH-MARGIN,y:sy-66}, thickness:0.8, color: rgb(0.2,0.2,0.2) });
+    sigPage.drawText(role.slice(0,80), { x: MARGIN, y: sy-80, size: 10, font: boldFont, color: rgb(0.078,0.122,0.22) });
+    sy -= 108;
+  }
+  sigPage.drawText('Assine o PDF final em gov.br (conta prata/ouro) e registre a versao assinada na plataforma.', { x: MARGIN, y: 58, size: 8.5, font, color: rgb(0.45,0.45,0.45) });
   return doc.save();
 }
 
