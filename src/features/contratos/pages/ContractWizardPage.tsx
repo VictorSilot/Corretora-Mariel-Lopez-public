@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useCurrentCompany } from '@/hooks/useCurrentCompany';
 import { Alert, Button, Card, CardBody, CardHeader, Field, Input, Select } from '@/components/ui';
@@ -21,6 +21,7 @@ import { DocumentPreview } from '../components/DocumentPreview';
 import { buildContractData, fillTemplate } from '../services/variables';
 import { TEMPLATE_CATEGORY_LABELS } from '../types';
 import type { ContractData, TemplateField } from '../types';
+import { CRECI_CATALOGO } from '../creciCatalog';
 
 const STEPS = [
   'Cliente',
@@ -80,6 +81,20 @@ export function ContractWizardPage() {
   const { data: property } = useContractProperty(companyId, propertyId || undefined);
   const { data: guarantor } = useContractParty(companyId, guarantorId || undefined);
   const importCreciMutation = useImportCreciTemplates(companyId ?? '');
+  const modeloSlug = searchParams.get('modelo') ?? '';
+  const modeloTentado = useRef(false);
+  useEffect(() => {
+    if (!modeloSlug || !companyId || modeloTentado.current) return;
+    const entry = CRECI_CATALOGO.find((e) => e.id === modeloSlug);
+    if (!entry) return;
+    const found = (templates ?? []).find((t) => t.catalog_id === entry.id || t.name === entry.titulo);
+    if (found) { setTemplateId(found.id); return; }
+    if (templates) {
+      modeloTentado.current = true;
+      void importCreciMutation.mutateAsync().catch(() => undefined);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modeloSlug, companyId, templates]);
   const { data: template } = useTemplate(companyId, templateId || undefined);
 
   const createMutation = useCreateContract(companyId ?? '');
