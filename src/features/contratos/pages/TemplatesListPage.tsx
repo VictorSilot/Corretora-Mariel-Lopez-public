@@ -6,6 +6,8 @@ import { useArchiveTemplate, useImportCreciTemplates, useTemplates } from '../ho
 import type { TemplateCategory, TemplateStatus } from '../types';
 import { TEMPLATE_CATEGORY_LABELS, TEMPLATE_LANGUAGE_LABELS, TEMPLATE_STATUS_LABELS } from '../types';
 import type { TemplateFilters } from '../services/templates';
+import { CRECI_CATALOGO } from '../creciCatalog';
+import logoMariel from '@/assets/logo-mariel-icone.png';
 
 const STATUS_BADGE_VARIANT: Record<TemplateStatus, 'success' | 'default'> = {
   active: 'success',
@@ -41,13 +43,19 @@ export function TemplatesListPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Modelos de contrato</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Modelos com marcadores {'{{campo}}'} que a plataforma preenche com dados reais. O
-            texto legal é fornecido por Victor ou seu assessor jurídico.
+      <div className="overflow-hidden rounded-2xl border-2 border-amber-400/80 bg-[#141f38] shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-5">
+        <div className="flex items-center gap-4">
+          <img src={logoMariel} alt="Mariel López" className="h-16 w-16 rounded-full object-cover ring-2 ring-amber-400" />
+          <div>
+          <p className="text-xs font-bold uppercase tracking-[.25em] text-amber-400">Mariel López · CRECI-MS</p>
+          <h1 className="text-2xl font-bold text-white">Modelos de contrato</h1>
+          <p className="mt-1 max-w-2xl text-sm text-slate-300">
+            42 modelos oficiais CRECI-MS com apresentação premium. Escolha o modelo, o cliente,
+            o proprietário e o imóvel do CRM: os dados entram automaticamente e o PDF sai pronto
+            para assinatura eletrônica gov.br.
           </p>
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button
@@ -70,6 +78,8 @@ export function TemplatesListPage() {
             <Button>Novo modelo</Button>
           </Link>
         </div>
+        </div>
+        <div className="h-1 bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500" />
       </div>
 
       {importResult && <Alert variant="success">{importResult}</Alert>}
@@ -78,6 +88,24 @@ export function TemplatesListPage() {
         nem inventa cláusulas legais: antes de usar um modelo com clientes, Victor ou seu assessor
         jurídico devem revisar e aprovar seu texto.
       </Alert>
+
+      <section aria-label="Catálogo CRECI-MS" className="space-y-3">
+        <h2 className="text-lg font-bold text-slate-900">Catálogo oficial CRECI-MS ({CRECI_CATALOGO.length})</h2>
+        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {CRECI_CATALOGO.map((entry) => (
+            <article key={entry.id} className="flex flex-col rounded-xl border border-amber-300 bg-white p-4 shadow-sm ring-1 ring-[#141f38]/10">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-amber-600">{TEMPLATE_CATEGORY_LABELS[entry.categoria]}</p>
+              <h3 className="mt-1 font-bold text-[#141f38]">{entry.titulo}</h3>
+              <p className="mt-1 flex-1 text-sm text-slate-600">{entry.finalidade}</p>
+              <p className="mt-2 text-xs text-slate-500">Partes: {entry.partes.join(' · ')}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link to={`/contratos/nuevo?modelo=${entry.id}`}><Button size="sm">Gerar com CRM</Button></Link>
+                <a href={entry.fonteArquivoUrl} target="_blank" rel="noreferrer"><Button size="sm" variant="secondary">PDF oficial CRECI-MS</Button></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <Card>
         <CardBody className="space-y-4">
