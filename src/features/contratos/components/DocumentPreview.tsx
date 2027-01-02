@@ -26,7 +26,7 @@ export function DocumentPreview({
           documento às partes.
         </Alert>
       )}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-md">
+      <div className="overflow-hidden rounded-xl border-4 border-double border-amber-500 bg-white shadow-xl ring-1 ring-[#141f38]">
         <div className="flex items-center justify-between gap-4 bg-[#141f38] px-5 py-3">
           <img
             src={logoMarielDorado}
@@ -44,6 +44,18 @@ export function DocumentPreview({
         <pre className="max-h-[36rem] overflow-auto whitespace-pre-wrap px-6 py-5 font-serif text-sm leading-relaxed text-slate-800">
           {text}
         </pre>
+        <div className="border-t-2 border-amber-400 bg-amber-50/60 px-6 py-5">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#141f38]">Assinaturas · gov.br</p>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2">
+            {['Parte 1', 'Parte 2', 'Testemunha 1', 'Testemunha 2', 'Mariel López — Corretora de Imóveis'].map((role) => (
+              <div key={role}>
+                <div className="flex h-14 items-end justify-center rounded-lg border border-dashed border-amber-500 bg-white text-xs text-slate-400">Espaço para assinatura eletrônica gov.br</div>
+                <p className="mt-1 border-t border-slate-700 pt-1 text-center text-xs font-semibold text-slate-700">{role}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-slate-500">Assinatura válida pelo gov.br (conta prata/ouro) ou outro provedor ICP-Brasil; a plataforma registra o PDF assinado, sem simular assinatura.</p>
+        </div>
       </div>
     </div>
   );
